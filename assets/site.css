@@ -12,12 +12,8 @@ button{cursor:pointer}
 .oculto{position:absolute;clip-path:inset(50%)}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(4vw,16px)}
 .marca{display:flex;align-items:center;gap:14px;text-decoration:none;white-space:nowrap;font-size:1.4rem;line-height:1.1}
-.logo{display:block;width:115px;height:auto;aspect-ratio:680/240}
-.l{fill:var(--logo)}
-.g{fill:var(--gota,var(--logo))}
-.h{fill:var(--gota,var(--fon,#fff))}
+.logo{display:block;width:116px;height:40px;flex:none}
 .de{font:400 14px/1.2 inherit;font-size:14px;padding-left:14px;border-left:1px solid;display:flex;align-items:center;gap:7px}
-.de .logo{width:66px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 24px;background:var(--ac);color:var(--sac);border:0;text-decoration:none;font-weight:600}
 .foto{position:relative;display:block;overflow:hidden;background:var(--img,var(--tono)) center/cover;color:#fff;text-decoration:none}
 .trabajo{--tono:linear-gradient(160deg,#5c8579,#1c4a40)}
@@ -31,17 +27,15 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 label{display:block;font-weight:600;font-size:15px}
 input:not([type=radio],[type=checkbox],[type=range]),textarea{display:block;width:100%;min-height:50px;margin-top:6px;padding:11px 14px;font-size:16px;font-weight:400;background:#fff;color:#1b1b1b;border:1px solid #8a8a84;border-radius:var(--r,0)}
 form .btn{justify-self:start}
-footer{--logo:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:20px 48px;justify-content:space-between;padding:36px max(4vw,16px);font-size:15px;background:#0b5a53;color:#fff}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:20px 48px;justify-content:space-between;padding:36px max(4vw,16px);font-size:15px;background:#0b5a53;color:#fff}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 28px}
 footer a{color:#fff}
 footer nav a{font-weight:600}
 @media(max-width:560px){
   .salud header .de{display:none}
   header{gap:10px}
-  .logo{width:96px}
   .marca{gap:10px;font-size:1.2rem}
   .de{padding-left:10px}
-  .de .logo{width:54px}
 }
 @media(max-width:560px){
   form{grid-template-columns:minmax(0,1fr)}
@@ -135,26 +129,23 @@ select{display:block;width:100%;min-height:50px;margin-top:6px;padding:11px 14px
 }
 /* Paleta 5, elegida por Amargo: azul Garúa, vino JA, arena y fondo claro */
 /* COLORES DE TODO EL SITIO: se cambian acá */
-body{--garua:#27466f;--ja:#7a1f2b;--mos:#d8a45b;--gota:#0f7c76;--fon:#f4f1ec;--pie:#182c47;--logo:var(--garua);--ac:var(--garua);background:var(--fon)}
+body{--garua:#27466f;--ja:#7a1f2b;--mos:#d8a45b;--fon:#f4f1ec;--pie:#182c47;--ac:var(--garua);background:var(--fon)}
 .salud{--ac:var(--garua)}
 .cater{--ac:var(--ja);--pie:#3f1017}
 header{background:var(--fon)}
-footer{--logo:#fff8ea;background:var(--pie)}
+footer{background:var(--pie)}
 @media(max-width:820px){
   .tri{grid-template-columns:minmax(0,1fr)}
   .tri article+article{border-left:0;border-top:1px solid #0002}
 }
 .trampa{display:none!important}
-.logo-ja{display:block;width:auto;height:78px}
-footer .logo-ja{height:112px}
+.logo-ja{display:block;width:auto;height:auto;max-width:none;flex:none}
 .cater header{padding-block:8px}
-@media(max-width:560px){.logo-ja{height:68px}}
 .redes{display:flex;flex-wrap:wrap;gap:14px 32px}
 .red{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none}
 .red svg{width:30px;height:30px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .red small{display:block;font-size:13px;font-weight:400;line-height:1.3}
 .cont .otros{margin-top:18px}
-.puertas .logo-ja{height:clamp(150px,19vw,250px)}
 .nota{font-size:15px;opacity:.85;margin:0}
 .redes-top{display:flex;gap:12px;flex:none;color:var(--ac);opacity:.75}
 .redes-top svg{width:23px;height:23px}
