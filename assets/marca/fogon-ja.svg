@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Fogón JA">
+<rect width="120" height="120" rx="28" fill="#1B1512"/>
+<g fill="#C8552D"><path d="M60 8l5 11h-10z" transform="rotate(0 60 60)"/><path d="M60 8l5 11h-10z" transform="rotate(30 60 60)"/><path d="M60 8l5 11h-10z" transform="rotate(60 60 60)"/><path d="M60 8l5 11h-10z" transform="rotate(90 60 60)"/><path d="M60 8l5 11h-10z" transform="rotate(120 60 60)"/><path d="M60 8l5 11h-10z" transform="rotate(150 60 60)"/><path d="M60 8l5 11h-10z" transform="rotate(180 60 60)"/><path d="M60 8l5 11h-10z" transform="rotate(210 60 60)"/><path d="M60 8l5 11h-10z" transform="rotate(240 60 60)"/><path d="M60 8l5 11h-10z" transform="rotate(270 60 60)"/><path d="M60 8l5 11h-10z" transform="rotate(300 60 60)"/><path d="M60 8l5 11h-10z" transform="rotate(330 60 60)"/></g>
+<circle cx="60" cy="60" r="38" fill="none" stroke="#E9C9A0" stroke-width="2"/>
+<g fill="none" stroke="#F6EBDD" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M52 44v24c0 12-15 13-18 4"/><path d="M60 76l14-32 14 32M66 66h16"/></g>
+</svg>

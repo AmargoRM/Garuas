@@ -1,0 +1,28 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{--bg:#F5F3EE;--ink:#14201D;--soft:#5A6662;--card:#fff;--brand:#0E3B34;--accent:#BFE3D3;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter",system-ui,sans-serif}
+body.fogon{--bg:#141010;--ink:#F6EBDD;--soft:#BBA999;--card:#1F1917;--brand:#C8552D;--accent:#E9C9A0}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.02em}
+h1{font-size:clamp(2.5rem,7vw,5rem)}h2{font-size:clamp(1.7rem,4vw,2.6rem);margin-bottom:1.5rem}h3{font-size:1.35rem;margin-bottom:.5rem}
+.wrap{max-width:1120px;margin:0 auto;padding-left:20px;padding-right:20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:20px;padding-bottom:20px}
+a{color:inherit}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 1.25rem "Fraunces",Georgia,serif}
+.logo img{width:40px;height:40px}
+nav{display:flex;gap:20px;font-size:.95rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+section{padding-top:56px;padding-bottom:56px}
+.lead{color:var(--soft);font-size:1.15rem;max-width:36em;margin-top:1.25rem}
+.btn{display:inline-block;margin-top:1.75rem;background:var(--brand);color:#fff;border:0;border-radius:99px;padding:14px 28px;font:600 1rem "Inter",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border-radius:24px;padding:28px}
+.card p,.card li{color:var(--soft)}.card ul{padding-left:1.1rem}
+.door{display:flex;flex-direction:column;justify-content:flex-end;min-height:380px;text-decoration:none;border-radius:28px;padding:32px;transition:transform .2s}
+.door:hover{transform:translateY(-4px)}.door img{width:72px;margin-bottom:auto}
+.door.so{background:#0E3B34;color:#EAF5F0}.door.bbq{background:#1B1512;color:#F6EBDD}
+.hero-art{margin-top:40px;border-radius:28px;min-height:300px;background:linear-gradient(160deg,#BFE3D3,#2F6F60 55%,#0E3B34)}
+.fogon .hero-art{background:radial-gradient(120% 90% at 50% 110%,#F08A3C,#8F2F16 40%,#1B1512 75%)}
+form{display:grid;gap:12px;max-width:560px}
+input,textarea{width:100%;background:var(--card);color:var(--ink);border:1px solid #8886;border-radius:14px;padding:14px;font:inherit}
+form .btn{justify-self:start;margin-top:4px}.trap{display:none}
+footer{border-top:1px solid #8883;padding-top:28px;padding-bottom:40px;color:var(--soft);font-size:.9rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.door{transition:none}}
