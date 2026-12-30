@@ -137,7 +137,7 @@ select{display:block;width:100%;min-height:50px;margin-top:6px;padding:11px 14px
 /* COLORES DE TODO EL SITIO: se cambian acá. --ja es el tono de botones y bloques, más oscuro que el del logo para que el texto blanco se lea */
 body{--garua:#1f3557;--ja:#7a1f2b;--mos:#d8a45b;--gota:#d8a45b;--fon:#f4f1ec;--pie:#14233a;--logo:var(--garua);--ac:var(--garua);background:var(--fon)}
 .salud{--ac:var(--garua)}
-.cater{--ac:var(--ja)}
+.cater{--ac:var(--ja);--pie:#3f1017}
 header{background:var(--fon)}
 footer{--logo:#fff8ea;background:var(--pie)}
 @media(max-width:820px){
