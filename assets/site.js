@@ -4,7 +4,7 @@ const enlaceWa=texto=>'https://wa.me/'+WHATSAPP+(texto?'?text='+encodeURICompone
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href=enlaceWa();a.target='_blank';a.rel='noopener'});
 
 // REDES DE JA PARRILLADAS: pegar la dirección entre las comillas. Vacía, el ícono lleva al aviso "en construcción"
-const REDES={instagram:'',facebook:''};
+const REDES={instagram:'https://www.instagram.com/japarrilladas/',facebook:''};
 document.querySelectorAll('[data-red]').forEach(a=>{
   const url=REDES[a.dataset.red];
   if(!url) return;
