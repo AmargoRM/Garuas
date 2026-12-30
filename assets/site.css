@@ -149,3 +149,7 @@ footer{--logo:#fff8ea;background:var(--pie)}
 footer .logo-ja{height:112px}
 .cater header{padding-block:8px}
 @media(max-width:560px){.logo-ja{height:68px}}
+.redes{display:flex;flex-wrap:wrap;gap:14px 32px}
+.red{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none}
+.red svg{width:30px;height:30px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.red small{display:block;font-size:13px;font-weight:400;line-height:1.3}
