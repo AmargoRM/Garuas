@@ -11,18 +11,16 @@
 <meta property="og:locale" content="es_CR">
 <link rel="icon" href="/assets/marca/garua.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body class="">
-<header class="wrap"><a class="logo" href="/"><img src="/assets/marca/garua.svg" alt="">Garúa</a><nav><a href="/salud-ocupacional-y-ambiente/">Consultoría</a><a href="/fogon-ja/">Fogón JA</a></nav></header>
+<header><a class="logo" href="/"><img src="/assets/marca/garua.svg" alt=""><span>Garúa</span></a><nav><a href="/salud-ocupacional-y-ambiente/">Consultoría</a><a href="/fogon-ja/">Fogón JA</a></nav></header>
 <main>
-<section class="wrap"><h1>Una empresa,<br>dos oficios.</h1>
-<p class="lead">Cuidamos a la gente en su trabajo. Y también la reunimos alrededor del fuego.</p></section>
-<section class="wrap grid">
-<a class="door so" href="/salud-ocupacional-y-ambiente/"><img src="/assets/marca/garua.svg" alt=""><h2>Salud ocupacional y ambiente</h2><p>Consultoría para empresas →</p></a>
-<a class="door bbq" href="/fogon-ja/"><img src="/assets/marca/fogon-ja.svg" alt=""><h2>Fogón JA</h2><p>Catering de parrilladas y carnes →</p></a>
-</section>
+<div class="split">
+<a class="half" href="/salud-ocupacional-y-ambiente/" style="--img:url(/assets/fotos/trabajo.webp);--c:#14473A;--t:#C9F24B"><span class="tag">Para su empresa</span><span class="big">Salud y<br>ambiente</span><span>Consultoría ocupacional y ambiental →</span></a>
+<a class="half" href="/fogon-ja/" style="--img:url(/assets/fotos/fuego.webp);--c:#7A2410;--t:#FFB400"><span class="tag">Para su evento</span><span class="big">Fogón<br>JA</span><span>Catering de parrilladas y carnes →</span></a>
+</div>
 </main>
 <footer class="wrap"><span>Garúa SRL · Costa Rica</span><span>© <span id="y"></span> Garúa SRL</span></footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear()</script>

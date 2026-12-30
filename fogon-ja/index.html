@@ -11,26 +11,25 @@
 <meta property="og:locale" content="es_CR">
 <link rel="icon" href="/assets/marca/fogon-ja.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body class="fogon">
-<header class="wrap"><a class="logo" href="/fogon-ja/"><img src="/assets/marca/fogon-ja.svg" alt="">Fogón JA</a><nav><a href="#cotizar">Cotizar</a></nav></header>
+<header><a class="logo" href="/fogon-ja/"><img src="/assets/marca/fogon-ja.svg" alt=""><span>Fogón JA</span></a><nav><a href="#cotizar">Cotizar</a></nav></header>
 <main>
-<section class="wrap"><h1>El fuego lo<br>ponemos nosotros.</h1>
-<p class="lead">Parrilladas y carnes al carbón y leña, servidas en su casa, finca o empresa.</p>
-<a class="btn" href="#cotizar">Cotizar mi evento</a><div class="hero-art"></div></section>
-<section class="wrap"><h2>Para cada ocasión</h2><div class="grid">
-<div class="card"><h3>Empresas</h3><p>Fiestas de fin de año, celebraciones de equipo y lanzamientos.</p></div>
-<div class="card"><h3>Celebraciones</h3><p>Bodas, cumpleaños y aniversarios.</p></div>
-<div class="card"><h3>En familia</h3><p>El almuerzo del domingo, sin que nadie de la casa cocine.</p></div>
+<div class="hero" style="--img:url(/assets/fotos/fuego.webp);--c:#7A2410"><h1>Puro<br>fogón.</h1>
+<p>Parrilladas y carnes al carbón y leña, en su casa, finca o empresa. Usted invita, nosotros asamos.</p>
+<a class="btn" href="#cotizar">Cotizar mi evento</a></div>
+<div class="strip" aria-hidden="true"><div class="big">Brasa ✺ Leña ✺ Chimichurri ✺ Gallo pinto ✺ Pura vida ✺ Brasa ✺ Leña ✺ Chimichurri ✺ Gallo pinto ✺ Pura vida ✺ </div></div>
+<section class="wrap"><h2>Del fuego<br>a la mesa.</h2><div class="bento">
+<div class="tile wide tall photo" style="--img:url(/assets/fotos/carnes.webp);--c:#5A2112"><h3>Las carnes</h3><p>Res, cerdo, pollo y chorizo a la parrilla.</p></div>
+<div class="tile sun"><h3>Los de siempre</h3><p>Gallo pinto, plátano maduro, ensalada, tortillas y chimichurri.</p></div>
+<div class="tile dark"><h3>El servicio</h3><p>Parrilla, parrillero y montaje según su evento.</p></div>
+<div class="tile leaf"><h3>Empresas</h3><p>Fin de año, celebraciones de equipo y lanzamientos.</p></div>
+<div class="tile photo" style="--img:url(/assets/fotos/mesa.webp);--c:#6B3A1E"><h3>Celebraciones</h3><p>Bodas, cumpleaños y aniversarios.</p></div>
+<div class="tile pop"><h3>En familia</h3><p>El almuerzo del domingo, sin que nadie de la casa cocine.</p></div>
 </div></section>
-<section class="wrap"><h2>Del fogón a la mesa</h2><div class="grid">
-<div class="card"><h3>Las carnes</h3><p>Cortes de res, cerdo, pollo y chorizo a la parrilla.</p></div>
-<div class="card"><h3>Los de siempre</h3><p>Gallo pinto, plátano maduro, ensalada, chimichurri y tortillas.</p></div>
-<div class="card"><h3>El servicio</h3><p>Parrilla, parrillero y montaje según su evento.</p></div>
-</div></section>
-<section class="wrap" id="cotizar"><h2>Cotice su evento</h2>
+<section class="wrap" id="cotizar"><div class="contact"><div><h2>¿Cuándo prendemos?</h2><p>Díganos la fecha, cuántos son y dónde.</p></div>
 <form action="https://formspree.io/f/mwpqavdr" method="POST">
 <input name="name" placeholder="Nombre" aria-label="Nombre" required>
 <input name="email" type="email" placeholder="Correo" aria-label="Correo" required>
@@ -41,7 +40,7 @@
 <input type="hidden" name="_subject" value="Fogón JA · Cotización">
 <input type="text" name="_gotcha" class="trap" tabindex="-1" autocomplete="off">
 <button class="btn" type="submit">Enviar solicitud</button>
-</form></section>
+</form></div></section>
 </main>
 <footer class="wrap"><span>Fogón JA es un servicio de <a href="/">Garúa SRL</a></span><span>© <span id="y"></span> Garúa SRL</span></footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
