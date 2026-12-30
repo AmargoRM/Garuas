@@ -5,8 +5,7 @@ from pathlib import Path
 D = Path(__file__).parent
 FOTOS = True
 LOGO = '<svg class="logo" role="img" aria-label="Garúa"><use href="#garua"/></svg>'
-JA = '<svg class="ja" role="img" aria-label="Parrilladas JA"><use href="#ja"/></svg>'  # propuesta A, provisional
-LOGOS = (D/'logos.svg.txt').read_text()  # garua.svg y parrilladas-ja-a.svg, con colores tomados de la paleta
+LOGOS = (D/'logos.svg.txt').read_text()  # garua.svg limpio; los colores salen de d.css. JA va en texto hasta que haya logo elegido
 
 DESC = {
  'fuego': 'carnes sobre la parrilla', 'carnes': 'carne asada en tajadas', 'mesa': 'mesa servida al atardecer',
@@ -163,22 +162,41 @@ pag('c', 'c-catering', T_C, 'cater', f'''{cab_c('c')}<main>
 F = 'family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@400;600'
 def cab_d(l):
     a, b = ('Escribir', 'd-salud.html') if l == 's' else ('Cotizar', 'd-catering.html')
-    return f'<header>{marca(l, b).replace("<b>Parrilladas JA</b>", JA)}<nav><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajamos</a><a class="btn" href="#contacto">{a}</a></nav></header>'
+    return f'<header>{marca(l, b)}<nav><a href="#servicios">{"Servicios" if l=="s" else "Menús"}</a><a href="#proceso">Cómo trabajamos</a><a class="btn" href="#contacto">{a}</a></nav></header>'
 def pie_d(l):
     otra = {'s': f'<a href="d-catering.html">{T_C}</a>', 'c': f'<a href="d-salud.html">{T_S}</a>', '': f'<a href="d-salud.html">{T_S}</a><a href="d-catering.html">{T_C}</a>'}[l]
     return f'<footer><a class="marca" href="d.html">{LOGO}</a><nav aria-label="Otras páginas">{otra}<a href="d-empresa.html">La empresa</a></nav>{MAIL}</footer>'
-def principal(l, h1, f1, f2, f3, tit, xs, extra, ps, cont):
+def principal(l, h1, sub, f1, f2, f3, oferta, extra, ps, cont):
     pag('d', 'd-salud' if l == 's' else 'd-catering', (T_S if l == 's' else T_C) + ' | Garúa', 'princ ' + ('salud' if l == 's' else 'cater'), f'''{cab_d(l)}<main>
-{foto(f1,'hero',f'<div><h1>{h1}</h1><p>{L_S if l=="s" else L_C}</p><a class="btn" href="#contacto">{"Pedir una propuesta" if l=="s" else "Cotizar mi evento"}</a></div>')}
-<section id="servicios" class="serv"><h2>{tit}</h2>{acord(xs)}</section>
+{foto(f1,'hero',f'<div><h1>{h1}</h1><p>{sub}</p><a class="btn" href="#contacto">{"Pedir una propuesta" if l=="s" else "Cotizar mi evento"}</a></div>')}
+{oferta}
 {extra}
 <section id="proceso" class="proc">{foto(f2)}<div><h2>Cómo trabajamos</h2>{pasos(ps)}</div></section>
 {foto(f3,'ancha')}
 <section id="contacto" class="cont">{cont}</section></main>{pie_d(l)}''', F)
-TAM = '''<section class="tam"><h2>Qué le toca según el tamaño</h2><dl><div><dt>10 personas o más</dt><dd>Comisión de Salud Ocupacional</dd></div><div><dt>Más de 50 personas</dt><dd>Departamento de Salud Ocupacional</dd></div><div><dt>Enero y febrero</dt><dd>Informe anual</dd></div></dl><p>Personas trabajadoras por centro de trabajo; para el departamento cuentan las permanentes. Decreto 45166-MTSS.</p></section>'''
+def tarj(xs, pide):
+    return '<div class="tri">' + ''.join(f'<article><p class="para">{q}</p><h3>{a}</h3><p>{b}</p><ul>' + ''.join(f'<li>{x}</li>' for x in ys) + f'</ul><a class="btn" href="{pide(a)}" data-menu="{a}">{bt}</a></article>' for a, q, b, ys, bt in xs) + '</div>'
+# Recomendaciones del análisis de mercado, aprobadas por Amargo el 2026-12-30. Títulos, permisos, precios, mínimos y zona siguen sin confirmar: no ponerlos.
+OFERTA_S = [
+ ('Comisión al día', 'De 10 a 50 personas', 'Creamos su comisión o ponemos en orden la que ya tiene.', ['Elección y registro', 'Capacitación anual', 'Apoyo con el informe anual'], 'Escribir por esto'),
+ ('Apoyo al Departamento', 'Más de 50 personas', 'Trabajamos junto a su Departamento de Salud Ocupacional.', ['Diagnóstico', 'Capacitación', 'Simulacros'], 'Escribir por esto'),
+ ('Manejo de residuos', 'Empresas que generan residuos', 'Le ayudamos a preparar el programa y a que su gente lo aplique.', ['Diagnóstico', 'Programa de manejo', 'Capacitación en separación'], 'Escribir por esto')]
+MENUS = [
+ ('Parrillada tica', 'Familias y cumpleaños', 'La de siempre, asada en el lugar.', ['Res, pollo y chorizo', 'Tortillas y ensalada', 'Un acompañamiento'], 'Cotizar este menú'),
+ ('Parrillada especial', 'Bodas y celebraciones', 'Para una ocasión con más detalle.', ['Cortes seleccionados', 'Más acompañamientos', 'Servicio de mesa'], 'Cotizar este menú'),
+ ('Catering para empresas', 'Reuniones, capacitaciones y fin de año', 'Comida para su equipo, con parrilla o sin ella.', ['Coffee break', 'Almuerzo', 'Parrillada opcional'], 'Cotizar este menú')]
+AVISO = '<p class="temporada">El informe anual de su comisión se presenta en enero y febrero. <a href="#contacto">Pida apoyo ahora</a></p>'  # quitar en marzo
 TIPOS = f'''<section class="tipos">{foto('carnes')}<div><h2>Carnes, y también el resto del menú</h2><p>La parrilla es la especialidad. Si su evento pide otra cosa, armamos el catering completo.</p></div></section>'''
-principal('s', 'Su gente segura, su empresa al día', 'trabajo', 'equipo', 'bosque', 'Qué hacemos', SALUD, TAM, PASOS_S, f'<h2>Escríbanos por correo</h2><div><p>Cuéntenos a qué se dedica su empresa, cuántas personas trabajan y qué necesita resolver.</p>{MAIL}</div>')
-principal('c', 'La parrilla va hasta su evento', 'fuego', 'mesa', 'mesa', 'Qué servimos', CATER, TIPOS, PASOS_C, f'<div><h2>Cotice su evento</h2><p>Con la fecha, el lugar y la cantidad de personas podemos preparar la propuesta.</p></div>{form()}')
+from urllib.parse import quote
+correo = lambda a: 'mailto:info@garuas.com?subject=' + quote(a)
+F_JA = form().replace('<label class="an">Lugar', '<label class="an">Menú<select id="menu" name="menu">' + ''.join(f'<option>{m[0]}</option>' for m in MENUS) + '<option>Otro</option></select></label><label class="an">Lugar')
+principal('s', '¿Su empresa tiene 10 personas o más?', 'Debe tener una Comisión de Salud Ocupacional. Le ayudamos a crearla y a mantenerla al día.', 'trabajo', 'equipo', 'bosque',
+ AVISO + '<section id="servicios"><h2>Según el tamaño de su empresa</h2>' + tarj(OFERTA_S, correo) + '<p class="norma">Las 10 personas se cuentan por centro de trabajo. Para el Departamento cuentan las personas permanentes. Decreto 45166-MTSS y Ley 8839, que contempla excepciones para residuos.</p></section>',
+ '<section class="tam"><h2>También</h2><p>Evaluación de riesgos, planes de emergencia y acompañamiento en Bandera Azul Ecológica.</p></section>', PASOS_S,
+ f'<h2>Escríbanos por correo</h2><div><p>Con estos tres datos podemos responderle: cuántas personas trabajan, a qué se dedica la empresa y en qué cantón está.</p>{MAIL}</div>')
+principal('c', 'La parrilla va hasta su evento', 'Catering para eventos y empresas, con especialidad en carnes y parrilladas.', 'fuego', 'mesa', 'mesa',
+ '<section id="servicios"><h2>Tres menús para empezar</h2>' + tarj(MENUS, lambda a: '#contacto') + '</section>', TIPOS, PASOS_C,
+ f'<div><h2>Cotice su evento</h2><p>Con la fecha, el lugar y la cantidad de personas podemos preparar la propuesta.</p></div>{F_JA}')
 q = D/'d-catering.html'; q.write_text(q.read_text().replace(foto('mesa', 'ancha') + '\n', ''))
 pag('d', 'd', 'Garúa', 'entrada', f'''<header>{marca('','d.html')}<nav><a href="d-empresa.html">La empresa</a></nav></header><main><h1 class="oculto">Garúa</h1><div class="puertas">
 {foto('trabajo','',f'<div><h2>{T_S}</h2><p>Consultoría para empresas</p></div>','a','href="d-salud.html"')}

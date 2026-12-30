@@ -2,7 +2,7 @@
 <html lang="es-CR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Opciones web Garúa</title>
-<meta name="claude:search" content="Visor navegable de la propuesta web de Garúa: una página principal para salud ocupacional y ambiente, otra para Parrilladas JA, una entrada corta y una página secundaria de la empresa. Se cambia de página, entre cuatro paletas de color y entre computadora y celular desde una barra blanca.">
+<meta name="claude:search" content="Visor navegable de la propuesta web de Garúa: una página principal para salud ocupacional y ambiente, otra para Parrilladas JA, una entrada corta y una página secundaria de la empresa. Se cambia de página, entre los colores nuevos y los actuales y entre computadora y celular desde una barra blanca.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600&display=swap">
 <style>
 *{box-sizing:border-box;margin:0;min-width:0}html,body{height:100%}
@@ -18,10 +18,10 @@ iframe{border:0;width:100%;height:100%;background:#fff}.cel iframe{width:390px;m
 <div class="marco"><iframe title="Vista de la opción"></iframe></div>
 <script>
 {
-const P={'-salud':'Salud ocupacional','-catering':'Parrilladas JA','':'Entrada','-empresa':'La empresa'},Q={'-salud':'Página principal propia, con contacto solo por correo.','-catering':'Página principal propia. El logo de JA es provisional.','':'Lo que ve quien escribe garuas.com a secas: elige y entra.','-empresa':'Página secundaria. Solo se llega desde la entrada o el pie.'},V={pc:'Computadora',cel:'Celular'};
-const C={1:'Colores 1',2:'Colores 2',3:'Colores 3',0:'Actual'};
-const N={1:'Colores 1: verde profundo, un solo color.',2:'Colores 2: verde profundo y gota mostaza.',3:'Colores 3: verde actual y gota mostaza.',0:'Color actual del logo.'};
-const E={p:'-salud',v:'pc',c:'2'},$=s=>document.querySelector(s),f=$('iframe');
+const P={'-salud':'Salud ocupacional','-catering':'Parrilladas JA','':'Entrada','-empresa':'La empresa'},Q={'-salud':'Página principal propia, con contacto solo por correo.','-catering':'Página principal propia. El logo de JA está en rediseño.','':'Lo que ve quien escribe garuas.com a secas: elige y entra.','-empresa':'Página secundaria. Solo se llega desde la entrada o el pie.'},V={pc:'Computadora',cel:'Celular'};
+const C={n:'Colores nuevos',0:'Colores actuales'};
+const N={n:'Colores nuevos, todavía por aprobar.',0:'Colores actuales del logo.'};
+const E={p:'-salud',v:'pc',c:'n'},$=s=>document.querySelector(s),f=$('iframe');
 const h=location.hash.slice(1);if(h[0]==='d'&&h.slice(1) in P)E.p=h.slice(1)
 const pinta=()=>{for(const [id,k] of [['pg','p'],['pal','c'],['disp','v']])document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===E[k]));$('#que').textContent=Q[E.p]+' '+N[E.c];document.body.classList.toggle('cel',E.v==='cel')};
 const tinte=()=>f.contentWindow.postMessage('p'+E.c,'*');

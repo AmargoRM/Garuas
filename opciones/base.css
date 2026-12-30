@@ -9,8 +9,8 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .oculto{position:absolute;clip-path:inset(50%)}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(4vw,16px)}
 .marca{display:flex;align-items:center;gap:14px;text-decoration:none;white-space:nowrap;font-size:1.4rem;line-height:1.1}
-.logo{display:block;width:115px;height:auto;aspect-ratio:680/240}.ja{display:block;width:60px;height:63px}
-.l{fill:var(--logo,#0f7c76)}.g{fill:var(--gota,var(--logo,#0f7c76))}.h{fill:var(--gota,transparent)}.j{fill:var(--ja,#b8432b)}.k{fill:var(--gja,#e0a32e)}
+.logo{display:block;width:115px;height:auto;aspect-ratio:680/240}
+.l{fill:var(--logo,#0f7c76)}.g{fill:var(--gota,var(--logo,#0f7c76))}.h{fill:var(--gota,var(--fon,#fff))}
 .de{font:400 14px/1.2 inherit;font-size:14px;padding-left:14px;border-left:1px solid;display:flex;align-items:center;gap:7px}.de .logo{width:66px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 24px;background:var(--ac);color:var(--sac);border:0;text-decoration:none;font-weight:600}
 .foto{position:relative;display:block;overflow:hidden;background:var(--img,var(--tono)) center/cover;color:#fff;text-decoration:none}

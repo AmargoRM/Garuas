@@ -2,9 +2,11 @@
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const fila=(k,v)=>{const d=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=k;b.textContent=v;d.append(a,b);return d};
 // Muestra: el visor cambia la paleta
-addEventListener('message',e=>{if(e.source===parent&&/^p[0123]$/.test(e.data))document.documentElement.dataset.p=e.data[1]});
+addEventListener('message',e=>{if(e.source===parent&&/^p[0n]$/.test(e.data))document.documentElement.dataset.p=e.data[1]});
 // Muestra: los formularios no envían nada
 $$('form.muestra').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();$('.aviso').textContent='Esto es una muestra: no se envió nada.'}));
+// D: el menú elegido pasa al formulario
+$$('[data-menu]').forEach(a=>a.addEventListener('click',()=>{const m=$('#menu');if(m)m.value=a.dataset.menu}));
 // A: riel de servicios
 const riel=$('.riel');
 const mover=n=>riel&&riel.scrollBy({left:n*354,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
