@@ -1,0 +1,5 @@
+# Archivos internos: quedan en el repositorio, pero GitHub Pages no los publica
+exclude:
+  - README.md
+  - tests
+  - update_sitemap_lastmod.py

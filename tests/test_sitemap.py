@@ -25,6 +25,8 @@ def _sitemap_paths(root: Path) -> set[str]:
 def _html_paths(root: Path) -> set[str]:
     paths: set[str] = set()
     for file in root.rglob("*.html"):
+        if ".git" in file.parts:
+            continue  # git keeps branch names that end in .html
         if 'content="noindex' in file.read_text(encoding="utf-8"):
             continue  # redirects and private pages stay out of the sitemap
         rel = file.relative_to(root)
