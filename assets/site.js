@@ -3,6 +3,14 @@ const WHATSAPP='50686842522';
 const enlaceWa=texto=>'https://wa.me/'+WHATSAPP+(texto?'?text='+encodeURIComponent(texto):'');
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href=enlaceWa();a.target='_blank';a.rel='noopener'});
 
+// REDES DE JA PARRILLADAS: pegar la dirección entre las comillas. Vacía, el ícono lleva al aviso "en construcción"
+const REDES={instagram:'',facebook:''};
+document.querySelectorAll('[data-red]').forEach(a=>{
+  const url=REDES[a.dataset.red];
+  if(!url) return;
+  a.href=url;a.target='_blank';a.rel='noopener';a.querySelector('small')?.remove();
+});
+
 // El menú o servicio elegido pasa al formulario
 document.querySelectorAll('[data-menu]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('menu').value=a.dataset.menu}));
 

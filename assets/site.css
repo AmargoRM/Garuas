@@ -158,3 +158,10 @@ footer .logo-ja{height:112px}
 .nota{font-size:15px;opacity:.85;margin:0}
 .redes-top{display:flex;gap:12px;flex:none;color:var(--ac);opacity:.75}
 .redes-top svg{width:23px;height:23px}
+header nav a.red{border:0;padding:8px 6px}
+.redes-top{gap:2px}
+.red:is(a):hover{opacity:.8}
+.aviso{min-height:62svh;display:flex;flex-direction:column;justify-content:center}
+.aviso h1{max-width:12em}
+.aviso p{margin-top:20px;font-size:1.2rem;max-width:32em}
+.acciones{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
