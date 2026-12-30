@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Arma las tres opciones de la web (A, B y C). Uso: python3 opciones/armar.py
+FOTOS = False deja los espacios vacíos y rotulados."""
+from pathlib import Path
+D = Path(__file__).parent
+FOTOS = True
+LOGO = '<span class="logo" role="img" aria-label="Garúa"></span>'
+
+DESC = {
+ 'fuego': 'carnes sobre la parrilla', 'carnes': 'carne asada en tajadas', 'mesa': 'mesa servida al atardecer',
+ 'trabajo': 'persona con casco en una planta', 'equipo': 'dos personas revisando una lista', 'bosque': 'bosque nuboso con garúa'}
+SALUD = [
+ ('Programas de salud ocupacional', 'Programa escrito según los riesgos reales de su operación, con responsables y fechas.'),
+ ('Comisiones y departamentos', 'Conformación, capacitación y acompañamiento de la comisión o el departamento de salud ocupacional.'),
+ ('Evaluación de riesgos', 'Recorrido en el sitio, identificación de peligros y medidas para controlarlos.'),
+ ('Planes de emergencia', 'Plan, brigadas, rutas de evacuación y simulacros.'),
+ ('Capacitaciones', 'Charlas y prácticas para su personal, según el trabajo que realiza.'),
+ ('Gestión de residuos', 'Separación, manejo y disposición de residuos, incluidos los peligrosos.'),
+ ('Auditorías y trámites ambientales', 'Revisión de cumplimiento, plan de acción y gestión ante las autoridades.'),
+ ('Bandera Azul Ecológica', 'Acompañamiento para preparar y sostener la participación de su organización.')]
+CATER = [
+ ('Parrilladas', 'Res, cerdo, pollo y chorizo, asados en el lugar del evento.'),
+ ('Catering general', 'Menú completo a la medida de la actividad, también cuando no lleva parrilla.'),
+ ('Acompañamientos', 'Gallo pinto, plátano maduro, ensalada, tortillas y chimichurri.'),
+ ('Servicio y montaje', 'Parrilla, parrillero y montaje según el espacio y la cantidad de personas.'),
+ ('Eventos de empresa', 'Fin de año, celebraciones de equipo y lanzamientos.'),
+ ('Celebraciones', 'Bodas, cumpleaños, aniversarios y reuniones familiares.')]
+PASOS_S = [('Diagnóstico', 'Vemos dónde está su empresa hoy.'), ('Plan', 'Definimos prioridades, responsables y fechas.'), ('Seguimiento', 'Acompañamos hasta cerrar cada pendiente.')]
+PASOS_C = [('Fecha y lugar', 'Nos dice cuándo, dónde y cuántas personas.'), ('Menú', 'Definimos carnes, acompañamientos y servicio.'), ('El evento', 'Llegamos, montamos, cocinamos y servimos.')]
+T_S, T_C = 'Salud ocupacional y ambiente', 'Parrilladas JA'
+L_S = 'Consultoría para empresas en Costa Rica: su gente segura y su operación en regla.'
+L_C = 'Catering general para todo tipo de eventos, con especialidad en carnes.'
+MAIL = '<a class="mail" href="mailto:info@garuas.com">info@garuas.com</a>'
+
+def foto(n, cls='', inner='', tag='div', attrs=''):
+    st = f' style="--img:url(../assets/fotos/{n}.webp)"' if FOTOS else ''
+    rot = '' if FOTOS else f'<small class="rot">Foto: {DESC[n]}</small>'
+    return f'<{tag} class="foto {n} {cls}"{st} {attrs}>{rot}{inner}</{tag}>'
+
+def form(btn='Pedir cotización'):
+    return f'''<form class="muestra">
+<label>Nombre<input id="nombre" name="name" autocomplete="name" required></label>
+<label>Correo<input id="correo" name="email" type="email" autocomplete="email" required></label>
+<label>Fecha del evento<input id="fecha" name="fecha" type="date"></label>
+<label>Cantidad de personas<input id="personas" name="personas" type="number" min="1" required></label>
+<label class="an">Lugar<input id="lugar" name="lugar" required></label>
+<label class="an">Qué tiene en mente<textarea id="detalle" name="message" rows="3"></textarea></label>
+<button class="btn">{btn}</button><p class="aviso an" role="status"></p></form>'''
+
+def marca(l, inicio):
+    if l == 'c': return f'<a class="marca" href="{inicio}"><b>Parrilladas JA</b><span class="de">de {LOGO}</span></a>'
+    if l == 's': return f'<a class="marca" href="{inicio}">{LOGO}<span class="de">Salud ocupacional y ambiente</span></a>'
+    return f'<a class="marca" href="{inicio}">{LOGO}</a>'
+
+def pie(op, linea):
+    return f'<footer><a class="marca" href="{op}.html">{LOGO}</a><nav aria-label="Servicios de Garúa"><a href="{op}-salud.html">{T_S}</a><a href="{op}-catering.html">{T_C}</a></nav><span>Garúa SRL, Costa Rica<br>{MAIL}</span></footer>'
+
+def pag(op, nombre, titulo, cls, cuerpo, fuentes):
+    (D/f'{nombre}.html').write_text(f'''<!doctype html>
+<html lang="es-CR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>{titulo}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{fuentes}&display=swap">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="{op}.css"></head>
+<body class="{cls}">
+{cuerpo}
+<script src="base.js"></script></body></html>
+''')
+
+# ---------- A: Dos puertas ----------
+F = 'family=Hanken+Grotesk:wght@400;600;700'
+def cab_a(l):
+    return f'<header>{marca(l,"a.html")}<nav><a href="#servicios">Servicios</a><a class="btn" href="#contacto">{"Escribir" if l=="s" else "Cotizar"}</a></nav></header>'
+def riel(xs): return '<div class="riel" tabindex="0" aria-label="Servicios">' + ''.join(f'<article><h3>{a}</h3><p>{b}</p></article>' for a, b in xs) + '</div>'
+def pasos(xs): return '<ol class="pasos">' + ''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in xs) + '</ol>'
+FL = '<div class="flechas"><button type="button" data-ir="-1" aria-label="Anterior">←</button><button type="button" data-ir="1" aria-label="Siguiente">→</button></div>'
+
+pag('a', 'a', 'Garúa SRL', 'home', f'''<header>{marca("","a.html")}{MAIL}</header>
+<main><h1 class="oculto">Garúa SRL: dos servicios</h1><div class="puertas">
+{foto('trabajo','p-s',f'<div><h2>{T_S}</h2><p>{L_S}</p><span class="btn">Entrar</span></div>','a','href="a-salud.html"')}
+{foto('fuego','p-c',f'<div><h2>{T_C}</h2><p>{L_C}</p><span class="btn">Entrar</span></div>','a','href="a-catering.html"')}
+</div><p class="nota">Una empresa costarricense con dos servicios independientes, cada uno con su equipo de trabajo y su contacto.</p></main>'''.replace('su equipo de trabajo y su contacto', 'su especialidad y su contacto'), F)
+pag('a', 'a-salud', T_S+' | Garúa', 'salud', f'''{cab_a('s')}<main>
+{foto('trabajo','hero p-s',f'<div><h1>{T_S}</h1><p>{L_S}</p></div>')}
+<section id="servicios"><div class="fila"><h2>Qué hacemos</h2>{FL}</div>{riel(SALUD)}</section>
+<section class="dos">{foto('equipo','alta')}<div><h2>Cómo trabajamos</h2>{pasos(PASOS_S)}</div></section>
+{foto('bosque','ancha')}
+<section id="contacto" class="campo"><h2>Escríbanos por correo</h2><p>Cuéntenos a qué se dedica su empresa, cuántas personas trabajan y qué necesita resolver.</p>{MAIL}</section>
+</main>{pie('a','s')}''', F)
+pag('a', 'a-catering', T_C, 'cater', f'''{cab_a('c')}<main>
+{foto('fuego','hero p-c',f'<div><h1>{T_C}</h1><p>{L_C}</p></div>')}
+<section id="servicios"><div class="fila"><h2>Qué servimos</h2>{FL}</div>{riel(CATER)}</section>
+<section class="dos">{foto('carnes','alta')}<div><h2>Cómo se organiza</h2>{pasos(PASOS_C)}</div></section>
+{foto('mesa','ancha')}
+<section id="contacto" class="campo con-form"><div><h2>Cotice su evento</h2><p>Con la fecha, el lugar y la cantidad de personas podemos preparar la propuesta.</p></div>{form()}</section>
+</main>{pie('a','c')}''', F)
+
+# ---------- B: Corporativa ----------
+F = 'family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@400;600'
+def cab_b(act):
+    ls = [('b-salud.html', T_S, 's'), ('b-catering.html', T_C, 'c'), ('b.html#empresa', 'Empresa', ''), ('b.html#contacto', 'Contacto', '')]
+    return '<header>' + marca(act if act in 'sc' else '', 'b.html') + '<nav>' + ''.join(f'<a href="{h}"{" aria-current=page" if k and k==act else ""}>{t}</a>' for h, t, k in ls) + '</nav></header>'
+def acord(xs): return '<div class="acord">' + ''.join(f'<details name="s"{" open" if i==0 else ""}><summary>{a}</summary><p>{b}</p></details>' for i, (a, b) in enumerate(xs)) + '</div>'
+def lista(xs): return '<ul>' + ''.join(f'<li>{a}</li>' for a, _ in xs) + '</ul>'
+IDX = '<nav class="indice" aria-label="En esta página"><a href="#servicios">Servicios</a><a href="#proceso">Proceso</a><a href="#contacto">Contacto</a></nav>'
+
+pag('b', 'b', 'Garúa SRL', 'home', f'''{cab_b('h')}<main>
+<section class="apertura"><div><h1>Consultoría y catering, con el respaldo de una sola empresa</h1><p>Garúa SRL es una empresa costarricense con dos divisiones independientes: salud ocupacional y ambiente, y Parrilladas JA.</p></div>{foto('bosque')}</section>
+<section class="division salud">{foto('trabajo')}<div><h2>{T_S}</h2><p>{L_S}</p>{lista(SALUD[:6])}<a class="btn" href="b-salud.html">Ver la división</a></div></section>
+<section class="division cater">{foto('mesa')}<div><h2>{T_C}</h2><p>{L_C}</p>{lista(CATER)}<a class="btn" href="b-catering.html">Ver la división</a></div></section>
+<section id="empresa" class="empresa"><h2>La empresa</h2><p>Las dos divisiones son parte de Garúa SRL. Cada una atiende a sus clientes por separado, con su propia especialidad.</p><dl><div><dt>Razón social</dt><dd>Garúa SRL</dd></div><div><dt>País</dt><dd>Costa Rica</dd></div><div><dt>Correo corporativo</dt><dd>{MAIL}</dd></div></dl></section>
+<section id="contacto" class="destinos"><h2>Contacto</h2><a href="b-salud.html#contacto"><strong>Mi empresa necesita consultoría</strong><span>Por correo</span></a><a href="b-catering.html#contacto"><strong>Quiero cotizar un evento</strong><span>Con un formulario corto</span></a></section>
+</main>{pie('b','')}''', F)
+def int_b(k, t, l, f1, f2, xs, ps, cont):
+    pag('b', f'b-{"salud" if k=="s" else "catering"}', t+' | Garúa SRL', 'interna '+('salud' if k=='s' else 'cater'), f'''{cab_b(k)}<main>
+<section class="titular"><h1>{t}</h1><p>{l}</p></section>{foto(f1,'ancha')}
+<div class="cuerpo">{IDX}<div>
+<section id="servicios"><h2>Servicios</h2>{acord(xs)}</section>
+<section id="proceso"><h2>Proceso</h2>{pasos(ps)}{foto(f2,'media')}</section>
+<section id="contacto"><h2>Contacto</h2>{cont}</section></div></div>
+</main>{pie('b',k)}''', F)
+int_b('s', T_S, L_S, 'trabajo', 'equipo', SALUD, PASOS_S, f'<p>Cuéntenos a qué se dedica su empresa, cuántas personas trabajan y qué necesita resolver.</p>{MAIL}')
+int_b('c', T_C, L_C, 'fuego', 'carnes', CATER, PASOS_C, form())
+
+# ---------- C: Guiada ----------
+F = 'family=Outfit:wght@400;600;700'
+def cab_c(l):
+    n = '' if not l else '<a href="c.html" class="cambia">Cambiar<span> de servicio</span></a>'
+    return f'<header>{marca(l,"c.html")}{n or MAIL}</header>'
+def panel(k, xs, dest):
+    b = ''.join(f'<button type="button" data-d="{d}" data-i="{i}" aria-pressed="{"true" if i==0 else "false"}">{a}</button>' for i, (a, d) in enumerate(xs))
+    return f'<div class="panel" id="p-{k}"{"" if k=="s" else " hidden"}><div class="opc">{b}</div><div class="resp" aria-live="polite"><h2>{xs[0][0]}</h2><p>{xs[0][1]}</p><a class="btn" data-base="{dest}" href="{dest}#s0">Continuar con esto</a></div></div>'
+def casillas(xs): return ''.join(f'<label class="cas"><input type="checkbox" id="s{i}" value="{a}"><span><b>{a}</b>{d}</span></label>' for i, (a, d) in enumerate(xs))
+def radios(n, xs): return ''.join(f'<label class="chip"><input type="radio" name="{n}" id="{n}{i}" value="{x}"{" checked" if i==0 else ""}><span>{x}</span></label>' for i, x in enumerate(xs))
+
+pag('c', 'c', 'Garúa SRL', 'home salud', f'''{cab_c('')}<main class="guia">
+<div class="izq"><h1>¿Qué necesita?</h1><div class="lados" role="group" aria-label="Tipo de servicio"><button type="button" data-l="s" aria-pressed="true">Para mi empresa<small>{T_S}</small></button><button type="button" data-l="c" aria-pressed="false">Para mi evento<small>{T_C}, catering general y carnes</small></button></div>
+{panel('s',SALUD,'c-salud.html')}{panel('c',CATER,'c-catering.html')}</div>
+<div class="der">{foto('trabajo','f-s')}{foto('fuego','f-c')}</div></main>
+<section class="empresa"><p>Garúa SRL es una empresa costarricense con dos servicios independientes, cada uno con su especialidad y su contacto.</p></section>{pie('c','')}''', F)
+pag('c', 'c-salud', T_S+' | Garúa', 'salud', f'''{cab_c('s')}<main>
+<section class="cabeza"><div><h1>{T_S}</h1><p>{L_S}</p></div>{foto('equipo')}</section>
+<section class="arma"><div><h2>Marque lo que necesita</h2><div class="cass">{casillas(SALUD)}</div></div>
+<aside class="hoja"><h2>Su correo</h2><p class="para">Para: {MAIL}</p><div id="texto"></div><a class="btn" id="enviar" href="mailto:info@garuas.com">Abrir en mi correo</a><button type="button" class="sec" id="copiar">Copiar el texto</button><p class="aviso" role="status"></p></aside></section>
+<section class="franja"><h2>Qué pasa después</h2>{pasos(PASOS_S)}</section>{foto('bosque','ancha')}
+</main>{pie('c','s')}''', F)
+pag('c', 'c-catering', T_C, 'cater', f'''{cab_c('c')}<main>
+<section class="cabeza"><div><h1>{T_C}</h1><p>{L_C}</p></div>{foto('carnes')}</section>
+<section class="arma"><form class="muestra" id="plan"><h2>Arme su evento</h2>
+<fieldset><legend>Tipo de evento</legend>{radios('tipo',['Empresa','Boda','Cumpleaños','En familia','Otro'])}</fieldset>
+<fieldset><legend>Comida</legend>{radios('comida',['Parrillada','Catering general','Las dos cosas'])}</fieldset>
+<label>Personas: <output id="n">50</output><input type="range" id="gente" name="personas" min="10" max="300" step="5" value="50"></label>
+<div class="par"><label>Fecha<input type="date" id="fecha" name="fecha"></label><label>Lugar<input id="lugar" name="lugar" placeholder="Cantón o dirección" required></label>
+<label>Nombre<input id="nombre" name="name" autocomplete="name" required></label><label>Correo<input id="correo" type="email" name="email" autocomplete="email" required></label></div></form>
+<aside class="hoja"><h2>Su solicitud</h2><dl id="ticket"></dl><button class="btn" form="plan">Pedir cotización</button><p class="aviso" role="status"></p></aside></section>
+<section class="franja"><h2>Qué incluye el servicio</h2><ul class="rej">{''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a,b in CATER)}</ul></section>{foto('mesa','ancha')}
+</main>{pie('c','c')}''', F)

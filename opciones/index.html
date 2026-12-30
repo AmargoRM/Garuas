@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es-CR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Opciones web Garúa</title>
+<meta name="claude:search" content="Visor con tres opciones navegables para la web corporativa de Garúa SRL: Dos puertas, Corporativa y Guiada. Cada una tiene portada, salud ocupacional y ambiente, y Parrilladas JA. Se cambia de opción, de página y entre computadora y celular desde una barra blanca.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;min-width:0}html,body{height:100%}
+body{color-scheme:light;display:flex;flex-direction:column;background:#d9dcda;color:#161a18;font:15px/1.4 "Public Sans",system-ui,sans-serif}
+.barra{background:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;border-bottom:1px solid #0003}
+.g{display:flex;gap:4px}button{font:inherit;min-height:44px;padding:6px 14px;border:1px solid #0003;border-radius:8px;background:#fff;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#161a18;color:#fff;border-color:#161a18}button:focus-visible{outline:3px solid #2b7de0;outline-offset:2px}
+#que{flex:1 1 260px}.marco{flex:1;display:flex;justify-content:center;min-height:0}
+iframe{border:0;width:100%;height:100%;background:#fff}.cel iframe{width:390px;max-width:100%;height:min(844px,100% - 24px);margin:12px 0;border-radius:22px}
+@media(max-width:640px){.barra{padding:6px 8px;gap:6px}.g{width:100%}.g button{flex:1;padding:4px 6px;font-size:14px}#disp{display:none}#que{font-size:13px;flex-basis:100%}}
+</style></head><body>
+<div class="barra"><div class="g" id="op" role="group" aria-label="Opción"></div><div class="g" id="pg" role="group" aria-label="Página"></div><div class="g" id="disp" role="group" aria-label="Pantalla"></div><p id="que"></p></div>
+<div class="marco"><iframe title="Vista de la opción"></iframe></div>
+<script>
+{
+const O={a:['A. Dos puertas','El visitante elige una puerta y entra a un sitio propio. Las dos líneas casi no se cruzan.'],b:['B. Corporativa','Garúa SRL va al frente y presenta sus dos divisiones. Es la más formal.'],c:['C. Guiada','La web pregunta qué necesita y le arma el correo o la solicitud del evento.']};
+const P={'':'Portada','-salud':'Salud ocupacional','-catering':'Parrilladas JA'},V={pc:'Computadora',cel:'Celular'};
+const E={o:'a',p:'',v:'pc'},$=s=>document.querySelector(s),f=$('iframe');
+const h=location.hash.slice(1);if(O[h[0]]&&(h.slice(1) in P)){E.o=h[0];E.p=h.slice(1)}
+const pinta=()=>{for(const [id,k] of [['op','o'],['pg','p'],['disp','v']])document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===E[k]));$('#que').textContent=O[E.o][1];document.body.classList.toggle('cel',E.v==='cel')};
+const ir=()=>{f.src=E.o+E.p+'.html';pinta()};
+const grupo=(id,k,D,t)=>{for(const x in D){const b=document.createElement('button');b.type='button';b.dataset.k=x;b.textContent=t(D[x]);b.onclick=()=>{E[k]=x;k==='v'?pinta():ir()};$('#'+id).append(b)}};
+grupo('op','o',O,x=>x[0]);grupo('pg','p',P,x=>x);grupo('disp','v',V,x=>x);
+f.addEventListener('load',()=>{try{const m=f.contentWindow.location.pathname.match(/\/([abc])(-salud|-catering)?(?:\.html)?$/);if(m){E.o=m[1];E.p=m[2]||'';pinta()}}catch{}});
+ir();
+}
+</script></body></html>

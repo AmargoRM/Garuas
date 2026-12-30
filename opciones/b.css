@@ -1,0 +1,28 @@
+body{--ac:#0f7d74;--sac:#fff;font-family:"Public Sans",system-ui,sans-serif;background:#fff;color:#1a2421;font-size:16.5px}
+.salud{--ac:#0f7d74}.cater{--ac:#963f24}
+h1,h2,h3,.marca,summary{font-family:"Newsreader",Georgia,serif;font-weight:400}
+.marca b{font-weight:500;font-size:1.6rem}.de{font-family:"Public Sans",sans-serif}
+header{border-bottom:1px solid #1a242126;position:sticky;top:0;z-index:5;background:#fff}
+header nav{display:flex;gap:clamp(14px,2.4vw,34px);overflow-x:auto;scrollbar-width:none}header nav a{flex:none;white-space:nowrap;text-decoration:none;font-size:15px;padding:10px 0;border-bottom:2px solid #0000}header nav a:is(:hover,[aria-current]){border-color:var(--ac)}
+h1{font-size:clamp(2.5rem,5vw,4.6rem)}h2{font-size:clamp(2rem,3.4vw,3.1rem)}h3{font-size:1.5rem}
+.apertura{display:grid;grid-template-columns:1.1fr 1fr;min-height:min(78svh,740px)}
+.apertura>div:first-child{align-self:center;padding:48px max(4vw,16px)}.apertura p{font-size:1.15rem;margin-top:24px;max-width:33em}
+.division{display:grid;grid-template-columns:1fr 1fr;border-top:10px solid #fff}
+.division.cater .foto{order:2}.division .foto{min-height:560px}
+.division>div:last-child{padding:clamp(36px,5.5vw,84px) max(4vw,16px);background:#e6f2f0;align-content:center}.division.cater>div:last-child{background:#f7e9e0}
+.division p{margin:16px 0 24px;font-size:1.1rem;max-width:32em}.division li{padding:11px 0;border-top:1px solid #0002}.division .btn{margin-top:26px}
+.empresa{margin-top:10px;background:#0f7d74;color:#fff;padding:clamp(56px,8vw,110px) max(4vw,16px);display:grid;grid-template-columns:1fr 1.6fr;gap:24px 6vw}
+.empresa p{font-size:1.2rem;max-width:36em}dl{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}dt{font-size:15px;opacity:.8}dd{margin:4px 0 0;font:400 clamp(1.4rem,2.2vw,2rem) "Newsreader",serif}
+.destinos{padding:clamp(56px,8vw,100px) max(4vw,16px)}.destinos a{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:baseline;padding:26px 0;border-bottom:1px solid #0003;text-decoration:none}.destinos h2+a{margin-top:20px}.destinos strong{font:400 clamp(1.5rem,2.8vw,2.3rem) "Newsreader",serif}.destinos a:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
+.titular{padding:clamp(44px,7vw,96px) max(4vw,16px) clamp(32px,4vw,56px);display:grid;grid-template-columns:1.5fr 1fr;gap:20px 5vw;align-items:end}.titular p{font-size:1.15rem}
+.ancha{height:clamp(280px,44vw,580px)}
+.cuerpo{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(32px,8vw,130px);padding:0 max(4vw,16px)}
+.indice{position:sticky;top:96px;align-self:start;margin-top:clamp(56px,7vw,100px);display:grid}.indice a{padding:11px 0 11px 16px;border-left:2px solid #0002;text-decoration:none}.indice a:is(:hover,.on){border-color:var(--ac);color:var(--ac);font-weight:600}
+.cuerpo section{padding:clamp(56px,7vw,100px) 0 0}.cuerpo section:last-child{padding-bottom:clamp(56px,7vw,100px)}.cuerpo h2{margin-bottom:24px}
+details{border-top:1px solid #0003}details:last-child{border-bottom:1px solid #0003}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-size:clamp(1.35rem,2.2vw,1.8rem);line-height:1.2}summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--ac)}[open] summary::after{content:"−"}[open] summary{color:var(--ac)}details p{padding:0 40px 24px 0;font-size:1.08rem;max-width:38em}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.pasos li{border-top:3px solid var(--ac);padding-top:16px}.pasos p{margin-top:8px}
+.media{height:clamp(260px,34vw,460px);margin-top:44px}
+#contacto .mail{display:inline-block;margin-top:18px;font:400 clamp(1.7rem,4vw,3.2rem) "Newsreader",serif;color:var(--ac)}
+@media(max-width:820px){header{flex-direction:column;align-items:stretch;gap:0;padding-bottom:0}.apertura,.division,.empresa,.titular,.cuerpo{grid-template-columns:minmax(0,1fr)}.apertura .foto,.division .foto{min-height:300px}.division.cater .foto{order:0}.indice{display:none}.cuerpo{gap:0}}
+@media(max-width:600px){dl,.pasos{grid-template-columns:minmax(0,1fr)}html{scroll-padding-top:120px}}
