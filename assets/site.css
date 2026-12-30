@@ -51,13 +51,13 @@ footer nav a{font-weight:600}
   html{scroll-behavior:auto}
   @view-transition{navigation:none}
 }
-body{--ac:#0f7d74;--sac:#fff;font-family:"Public Sans",system-ui,sans-serif;background:#fff;color:#1a2421;font-size:16.5px}
+body{--ac:#0f7d74;--sac:#fff;font-family:"Public Sans",system-ui,sans-serif;background:#fff;color:#1a212c;font-size:16.5px}
 .salud{--ac:#0f7d74}
 .cater{--ac:#963f24}
 h1,h2,h3,.marca,summary{font-family:"Newsreader",Georgia,serif;font-weight:400}
 .marca b{font-weight:500;font-size:1.6rem}
 .de{font-family:"Public Sans",sans-serif}
-header{border-bottom:1px solid #1a242126;position:sticky;top:0;z-index:5;background:#fff}
+header{border-bottom:1px solid #1a212c26;position:sticky;top:0;z-index:5;background:#fff}
 header nav{display:flex;gap:clamp(14px,2.4vw,34px);overflow-x:auto;scrollbar-width:none}
 header nav a{flex:none;white-space:nowrap;text-decoration:none;font-size:15px;padding:10px 0;border-bottom:2px solid #0000}
 header nav a:is(:hover,[aria-current]){border-color:var(--ac)}
@@ -133,9 +133,9 @@ select{display:block;width:100%;min-height:50px;margin-top:6px;padding:11px 14px
   .puertas{flex-direction:column}
   .puertas .foto{min-height:40svh}
 }
-/* Garúa, JA, mostaza y fondo: paleta nueva; el verde original quedó descartado. */
+/* Paleta 5, elegida por Amargo: azul Garúa (tono exacto por confirmar), vino JA, arena y fondo claro */
 /* COLORES DE TODO EL SITIO: se cambian acá. --ja es el tono de botones y bloques, más oscuro que el del logo para que el texto blanco se lea */
-body{--garua:#0e4a44;--ja:#bf4122;--mos:#f5b335;--gota:#f5b335;--fon:#fbf7ef;--pie:#0a3733;--logo:var(--garua);--ac:var(--garua);background:var(--fon)}
+body{--garua:#1f3557;--ja:#7a1f2b;--mos:#d8a45b;--gota:#d8a45b;--fon:#f4f1ec;--pie:#14233a;--logo:var(--garua);--ac:var(--garua);background:var(--fon)}
 .salud{--ac:var(--garua)}
 .cater{--ac:var(--ja)}
 header{background:var(--fon)}
