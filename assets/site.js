@@ -14,6 +14,10 @@ document.querySelectorAll('[data-red]').forEach(a=>{
 // El menú o servicio elegido pasa al formulario
 document.querySelectorAll('[data-menu]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('menu').value=a.dataset.menu}));
 
+// Sin este archivo el formulario de JA queda bloqueado y muestra el correo
+document.querySelector('.sin-js')?.remove();
+document.querySelector('#whatsapp .btn')?.removeAttribute('disabled');
+
 // Formulario de JA Parrilladas: abre WhatsApp con los datos escritos
 document.getElementById('whatsapp')?.addEventListener('submit',e=>{
   e.preventDefault();
