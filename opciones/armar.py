@@ -4,7 +4,9 @@ FOTOS = False deja los espacios vacíos y rotulados."""
 from pathlib import Path
 D = Path(__file__).parent
 FOTOS = True
-LOGO = '<span class="logo" role="img" aria-label="Garúa"></span>'
+LOGO = '<svg class="logo" role="img" aria-label="Garúa"><use href="#garua"/></svg>'
+JA = '<svg class="ja" role="img" aria-label="Parrilladas JA"><use href="#ja"/></svg>'  # propuesta A, provisional
+LOGOS = (D/'logos.svg.txt').read_text()  # garua.svg y parrilladas-ja-a.svg, con colores tomados de la paleta
 
 DESC = {
  'fuego': 'carnes sobre la parrilla', 'carnes': 'carne asada en tajadas', 'mesa': 'mesa servida al atardecer',
@@ -63,6 +65,7 @@ def pag(op, nombre, titulo, cls, cuerpo, fuentes):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{fuentes}&display=swap">
 <link rel="stylesheet" href="base.css"><link rel="stylesheet" href="{op}.css"></head>
 <body class="{cls}">
+{LOGOS}
 {cuerpo}
 <script src="base.js"></script></body></html>
 ''')
@@ -160,7 +163,7 @@ pag('c', 'c-catering', T_C, 'cater', f'''{cab_c('c')}<main>
 F = 'family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@400;600'
 def cab_d(l):
     a, b = ('Escribir', 'd-salud.html') if l == 's' else ('Cotizar', 'd-catering.html')
-    return f'<header>{marca(l, b)}<nav><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajamos</a><a class="btn" href="#contacto">{a}</a></nav></header>'
+    return f'<header>{marca(l, b).replace("<b>Parrilladas JA</b>", JA)}<nav><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajamos</a><a class="btn" href="#contacto">{a}</a></nav></header>'
 def pie_d(l):
     otra = {'s': f'<a href="d-catering.html">{T_C}</a>', 'c': f'<a href="d-salud.html">{T_S}</a>', '': f'<a href="d-salud.html">{T_S}</a><a href="d-catering.html">{T_C}</a>'}[l]
     return f'<footer><a class="marca" href="d.html">{LOGO}</a><nav aria-label="Otras páginas">{otra}<a href="d-empresa.html">La empresa</a></nav>{MAIL}</footer>'
