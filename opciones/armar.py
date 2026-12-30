@@ -155,3 +155,29 @@ pag('c', 'c-catering', T_C, 'cater', f'''{cab_c('c')}<main>
 <aside class="hoja"><h2>Su solicitud</h2><dl id="ticket"></dl><button class="btn" form="plan">Pedir cotización</button><p class="aviso" role="status"></p></aside></section>
 <section class="franja"><h2>Qué incluye el servicio</h2><ul class="rej">{''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a,b in CATER)}</ul></section>{foto('mesa','ancha')}
 </main>{pie('c','c')}''', F)
+
+# ---------- D: una principal por línea, estilo de B; la empresa es secundaria ----------
+F = 'family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@400;600'
+def cab_d(l):
+    a, b = ('Escribir', 'd-salud.html') if l == 's' else ('Cotizar', 'd-catering.html')
+    return f'<header>{marca(l, b)}<nav><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajamos</a><a class="btn" href="#contacto">{a}</a></nav></header>'
+def pie_d(l):
+    otra = {'s': f'<a href="d-catering.html">{T_C}</a>', 'c': f'<a href="d-salud.html">{T_S}</a>', '': f'<a href="d-salud.html">{T_S}</a><a href="d-catering.html">{T_C}</a>'}[l]
+    return f'<footer><a class="marca" href="d.html">{LOGO}</a><nav aria-label="Otras páginas">{otra}<a href="d-empresa.html">La empresa</a></nav>{MAIL}</footer>'
+def principal(l, h1, f1, f2, f3, tit, xs, extra, ps, cont):
+    pag('d', 'd-salud' if l == 's' else 'd-catering', (T_S if l == 's' else T_C) + ' | Garúa', 'princ ' + ('salud' if l == 's' else 'cater'), f'''{cab_d(l)}<main>
+{foto(f1,'hero',f'<div><h1>{h1}</h1><p>{L_S if l=="s" else L_C}</p><a class="btn" href="#contacto">{"Pedir una propuesta" if l=="s" else "Cotizar mi evento"}</a></div>')}
+<section id="servicios" class="serv"><h2>{tit}</h2>{acord(xs)}</section>
+{extra}
+<section id="proceso" class="proc">{foto(f2)}<div><h2>Cómo trabajamos</h2>{pasos(ps)}</div></section>
+{foto(f3,'ancha')}
+<section id="contacto" class="cont">{cont}</section></main>{pie_d(l)}''', F)
+TAM = '''<section class="tam"><h2>Qué le toca según el tamaño</h2><dl><div><dt>10 personas o más</dt><dd>Comisión de Salud Ocupacional</dd></div><div><dt>Más de 50 personas</dt><dd>Departamento de Salud Ocupacional</dd></div><div><dt>Enero y febrero</dt><dd>Informe anual</dd></div></dl><p>Personas trabajadoras por centro de trabajo; para el departamento cuentan las permanentes. Decreto 45166-MTSS.</p></section>'''
+TIPOS = f'''<section class="tipos">{foto('carnes')}<div><h2>Carnes, y también el resto del menú</h2><p>La parrilla es la especialidad. Si su evento pide otra cosa, armamos el catering completo.</p></div></section>'''
+principal('s', 'Su gente segura, su empresa al día', 'trabajo', 'equipo', 'bosque', 'Qué hacemos', SALUD, TAM, PASOS_S, f'<h2>Escríbanos por correo</h2><div><p>Cuéntenos a qué se dedica su empresa, cuántas personas trabajan y qué necesita resolver.</p>{MAIL}</div>')
+principal('c', 'La parrilla va hasta su evento', 'fuego', 'mesa', 'mesa', 'Qué servimos', CATER, TIPOS, PASOS_C, f'<div><h2>Cotice su evento</h2><p>Con la fecha, el lugar y la cantidad de personas podemos preparar la propuesta.</p></div>{form()}')
+q = D/'d-catering.html'; q.write_text(q.read_text().replace(foto('mesa', 'ancha') + '\n', ''))
+pag('d', 'd', 'Garúa', 'entrada', f'''<header>{marca('','d.html')}<nav><a href="d-empresa.html">La empresa</a></nav></header><main><h1 class="oculto">Garúa</h1><div class="puertas">
+{foto('trabajo','',f'<div><h2>{T_S}</h2><p>Consultoría para empresas</p></div>','a','href="d-salud.html"')}
+{foto('fuego','',f'<div><h2>{T_C}</h2><p>Catering general, especialidad en carnes</p></div>','a','href="d-catering.html"')}</div></main>''', F)
+pag('d', 'd-empresa', 'La empresa | Garúa', 'corp', f'''<header>{marca('','d.html')}<nav><a href="d-salud.html">{T_S}</a><a href="d-catering.html">{T_C}</a></nav></header><main><section><h1>La empresa</h1><p>Garúa SRL es la empresa costarricense detrás de dos servicios: la consultoría en salud ocupacional y ambiente, y Parrilladas JA.</p><dl><div><dt>Razón social</dt><dd>Garúa SRL</dd></div><div><dt>País</dt><dd>Costa Rica</dd></div><div><dt>Correo</dt><dd>{MAIL}</dd></div></dl></section></main>{pie_d('')}''', F)
