@@ -134,7 +134,7 @@ select{display:block;width:100%;min-height:50px;margin-top:6px;padding:11px 14px
   .puertas .foto{min-height:40svh}
 }
 /* Paleta 5, elegida por Amargo: azul Garúa, vino JA, arena y fondo claro */
-/* COLORES DE TODO EL SITIO: se cambian acá. --ja es el tono de botones y bloques, más oscuro que el del logo para que el texto blanco se lea */
+/* COLORES DE TODO EL SITIO: se cambian acá */
 body{--garua:#27466f;--ja:#7a1f2b;--mos:#d8a45b;--gota:#0f7c76;--fon:#f4f1ec;--pie:#182c47;--logo:var(--garua);--ac:var(--garua);background:var(--fon)}
 .salud{--ac:var(--garua)}
 .cater{--ac:var(--ja);--pie:#3f1017}
@@ -153,3 +153,5 @@ footer .logo-ja{height:112px}
 .red{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none}
 .red svg{width:30px;height:30px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .red small{display:block;font-size:13px;font-weight:400;line-height:1.3}
+.cont .otros{margin-top:18px}
+.puertas .logo-ja{height:clamp(150px,19vw,250px)}
