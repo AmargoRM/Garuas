@@ -145,3 +145,7 @@ footer{--logo:#fff8ea;background:var(--pie)}
   .tri article+article{border-left:0;border-top:1px solid #0002}
 }
 .trampa{display:none!important}
+.logo-ja{display:block;width:auto;height:78px}
+footer .logo-ja{height:112px}
+.cater header{padding-block:8px}
+@media(max-width:560px){.logo-ja{height:68px}}
